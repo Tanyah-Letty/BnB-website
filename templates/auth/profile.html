@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — BnB Booking{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="wrap wrap-narrow">
+
+        <!-- Profile Header -->
+        <div class="profile-hdr">
+            <div class="profile-av">
+                {{ current_user.initials }}
+            </div>
+            <div class="profile-info">
+                <h1>{{ current_user.full_name }}</h1>
+                <p>{{ current_user.email }}</p>
+                {% if current_user.phone %}
+                <p>{{ current_user.phone }}</p>
+                {% endif %}
+                <div class="profile-badges">
+                    {% if current_user.is_host %}
+                    <span class="badge-host">✦ Host</span>
+                    {% endif %}
+                    <span class="badge-guest">Guest</span>
+                </div>
+                <p class="profile-joined">
+                    Member since
+                    {{ current_user.created_at.strftime('%B %Y') }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Profile Actions -->
+        <div class="profile-actions">
+            <a href="{{ url_for('bookings.my_bookings') }}"
+               class="btn-primary">
+               View All Bookings
+            </a>
+            <a href="{{ url_for('properties.list_properties') }}"
+               class="btn-outline">
+               Browse Stays
+            </a>
+        </div>
+
+        <!-- Recent Bookings -->
+        {% if my_bookings %}
+        <div class="recent-bookings">
+            <h2>My Bookings</h2>
+            {% for b in my_bookings %}
+            <div class="rb-item">
+                <div class="rb-info">
+                    <strong>{{ b.property.title }}</strong>
+                    <span>
+                        {{ b.check_in.strftime('%d %b') }}
+                        →
+                        {{ b.check_out.strftime('%d %b %Y') }}
+                    </span>
+                </div>
+                <div class="rb-meta">
+                    <span class="status-pill status-{{ b.status }}">
+                        {{ b.status.title() }}
+                    </span>
+                    <span>R{{ "%.0f"|format(b.total_price) }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-ico">📋</div>
+            <h2>No bookings yet</h2>
+            <p>Start exploring and find your perfect stay!</p>
+            <a href="{{ url_for('properties.list_properties') }}"
+               class="btn-primary">
+               Browse Properties
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

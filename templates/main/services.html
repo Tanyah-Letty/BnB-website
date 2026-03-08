@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% block title %}Services — BnB Booking{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="wrap">
+        <p class="eyebrow">What We Offer</p>
+        <h1>Services Built Around <em>Your Journey</em></h1>
+        <p class="page-hero-sub">
+            Whether you are a guest seeking the perfect stay
+            or a host wanting to share your space,
+            we are built for you.
+        </p>
+    </div>
+</section>
+
+<!-- MAIN SERVICES -->
+<section class="section">
+    <div class="wrap">
+        <div class="services-cards">
+
+            <!-- For Guests -->
+            <div class="svc-card">
+                <div class="svc-icon">🏡</div>
+                <h2>For Guests</h2>
+                <p>Find and book verified unique properties
+                   across Zimbabwe with complete ease
+                   and confidence.</p>
+                <ul class="svc-list">
+                    <li>✓ Browse thousands of verified properties</li>
+                    <li>✓ Instant booking confirmation</li>
+                    <li>✓ Secure online payments</li>
+                    <li>✓ Free cancellation up to 48 hours</li>
+                    <li>✓ 24 hour guest support</li>
+                    <li>✓ Verified reviews from real guests</li>
+                    <li>✓ Booking management dashboard</li>
+                </ul>
+                <a href="{{ url_for('properties.list_properties') }}"
+                   class="btn-primary">
+                   Browse Stays
+                </a>
+            </div>
+
+            <!-- For Hosts -->
+            <div class="svc-card">
+                <div class="svc-icon">🔑</div>
+                <h2>For Hosts</h2>
+                <p>List your property and start earning.
+                   We handle discovery, bookings and
+                   guest communication for you.</p>
+                <ul class="svc-list">
+                    <li>✓ Free property listing</li>
+                    <li>✓ Photography guidance</li>
+                    <li>✓ Automated booking management</li>
+                    <li>✓ Smart pricing recommendations</li>
+                    <li>✓ Dedicated host support team</li>
+                    <li>✓ Monthly earnings dashboard</li>
+                    <li>✓ Host community and resources</li>
+                </ul>
+                <a href="{{ url_for('auth.register') }}"
+                   class="btn-primary">
+                   List Your Property
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EXTRA SERVICES -->
+<section class="section section-tinted">
+    <div class="wrap">
+        <div class="section-hdr">
+            <p class="eyebrow">Going Further</p>
+            <h2>Additional <em>Services</em></h2>
+        </div>
+        <div class="extras-grid">
+            <div class="extra">
+                <div class="extra-icon">🚐</div>
+                <h3>Airport Transfers</h3>
+                <p>Book a reliable vetted transfer from
+                   any major Zimbabwe airport
+                   directly through us.</p>
+            </div>
+            <div class="extra">
+                <div class="extra-icon">🍽</div>
+                <h3>In Property Catering</h3>
+                <p>Pre order stocked groceries, welcome
+                   hampers or private chef experiences
+                   from local suppliers.</p>
+            </div>
+            <div class="extra">
+                <div class="extra-icon">🗺</div>
+                <h3>Guided Experiences</h3>
+                <p>Connect with local guides for township
+                   tours, wine tastings, game drives
+                   and cultural immersions.</p>
+            </div>
+            <div class="extra">
+                <div class="extra-icon">🛡</div>
+                <h3>Travel Insurance</h3>
+                <p>Affordable travel insurance covering
+                   cancellations, medical emergencies
+                   and lost luggage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-hdr">
+            <p class="eyebrow">Simple Pricing</p>
+            <h2>Transparent Fees. <em>No Surprises.</em></h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Guest Fee</h3>
+                <div class="price-num">5%</div>
+                <p>Added at checkout. Covers payment
+                   security, 24 hour support and our
+                   booking guarantee.</p>
+            </div>
+            <div class="price-card price-featured">
+                <div class="price-badge">Most Popular</div>
+                <h3>Standard Host</h3>
+                <div class="price-num">8%</div>
+                <p>We take 8 percent of each confirmed
+                   booking. No monthly fees.
+                   Only pay when you earn.</p>
+            </div>
+            <div class="price-card">
+                <h3>Premium Host</h3>
+                <div class="price-num">5%</div>
+                <p>For high volume hosts. Reduced
+                   commission plus priority placement
+                   and dedicated account manager.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

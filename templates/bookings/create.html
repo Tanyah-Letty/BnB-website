@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% block title %}Book Property — BnB Booking{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="wrap wrap-narrow">
+
+        <a href="{{ url_for('properties.detail', property_id=property.id) }}"
+           class="back-link">
+           ← Back to Property
+        </a>
+
+        <div class="booking-page-hdr">
+            <p class="eyebrow">Confirm Your Stay</p>
+            <h1>{{ property.title }}</h1>
+            <p class="booking-loc">📍 {{ property.location }}</p>
+        </div>
+
+        <div class="booking-form-grid">
+
+            <!-- Booking Form -->
+            <div class="booking-form-wrap">
+                <h2>Booking Details</h2>
+                <form method="POST"
+                      action="{{ url_for('bookings.create',
+                      property_id=property.id) }}"
+                      class="b-form"
+                      id="bookingForm">
+
+                    <div class="form-row">
+                        <div class="form-grp">
+                            <label for="check_in">
+                                Check In Date *
+                            </label>
+                            <input type="date"
+                                   id="check_in"
+                                   name="check_in"
+                                   required>
+                        </div>
+                        <div class="form-grp">
+                            <label for="check_out">
+                                Check Out Date *
+                            </label>
+                            <input type="date"
+                                   id="check_out"
+                                   name="check_out"
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="form-grp">
+                        <label for="guests">
+                            Number of Guests *
+                        </label>
+                        <select id="guests" name="guests" required>
+                            {% for i in range(1, property.max_guests + 1) %}
+                            <option value="{{ i }}">
+                                {{ i }} Guest{{ 's' if i != 1 }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-grp">
+                        <label for="special_requests">
+                            Special Requests
+                            <span class="opt-label">(optional)</span>
+                        </label>
+                        <textarea id="special_requests"
+                                  name="special_requests"
+                                  rows="4"
+                                  placeholder="Any special requirements or requests...">
+                        </textarea>
+                    </div>
+
+                    <!-- Price Breakdown -->
+                    <div class="price-breakdown"
+                         id="priceBreakdown"
+                         style="display:none">
+                        <div class="pb-row">
+                            <span>
+                                R{{ "%.0f"|format(property.price_per_night) }}
+                                × <span id="pbNights">0</span> nights
+                            </span>
+                            <span>R<span id="pbSub">0</span></span>
+                        </div>
+                        <div class="pb-row pb-total">
+                            <strong>Total Amount</strong>
+                            <strong>R<span id="pbTotal">0</span></strong>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                            class="btn-primary btn-full"
+                            style="margin-top:20px; padding:15px;">
+                        Confirm Booking
+                    </button>
+
+                    <p class="booking-note">
+                        By confirming you agree to the cancellation
+                        policy. Free cancellation up to 48 hours
+                        before check in.
+                    </p>
+
+                </form>
+            </div>
+
+            <!-- Property Summary -->
+            <div class="booking-prop-card">
+                <div class="bpc-img"
+                     style="background-image:url('{{ property.image_url }}')">
+                </div>
+                <div class="bpc-body">
+                    <h3>{{ property.title }}</h3>
+                    <p>📍 {{ property.location }}</p>
+                    <div class="bpc-stats">
+                        <span>🛏 {{ property.bedrooms }} bed</span>
+                        <span>🚿 {{ property.bathrooms }} bath</span>
+                        <span>👥 Max {{ property.max_guests }}</span>
+                    </div>
+                    <div class="bpc-price">
+                        <strong>
+                            R{{ "%.0f"|format(property.price_per_night) }}
+                        </strong> / night
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    var cin   = document.getElementById('check_in');
+    var cout  = document.getElementById('check_out');
+    var ppt   = {{ property.price_per_night }};
+    var today = new Date().toISOString().split('T')[0];
+    if (cin) { cin.min = today; }
+
+    function recalc() {
+        if (!cin.value || !cout.value) { return; }
+        var d1     = new Date(cin.value);
+        var d2     = new Date(cout.value);
+        var nights = Math.round((d2 - d1) / 86400000);
+        if (nights > 0) {
+            var total = (nights * ppt).toFixed(0);
+            document.getElementById('pbNights').textContent = nights;
+            document.getElementById('pbSub').textContent    = total;
+            document.getElementById('pbTotal').textContent  = total;
+            document.getElementById('priceBreakdown').style.display = 'block';
+            cout.min = cin.value;
+        }
+    }
+
+    if (cin)  { cin.addEventListener('change',  recalc); }
+    if (cout) { cout.addEventListener('change', recalc); }
+    if (cin.value && cout.value) { recalc(); }
+})();
+</script>
+{% endblock %}

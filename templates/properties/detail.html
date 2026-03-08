@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+{% block title %}{{ property.title }} — BnB Booking{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="wrap">
+
+        <a href="{{ url_for('properties.list_properties') }}"
+           class="back-link">
+           ← Back to Properties
+        </a>
+
+        <!-- Hero Image -->
+        <div class="prop-hero"
+             style="background-image:url('{{ property.image_url }}')">
+            <div class="prop-hero-overlay">
+                <h1>{{ property.title }}</h1>
+                <p>📍 {{ property.location }}</p>
+            </div>
+        </div>
+
+        <!-- Detail Grid -->
+        <div class="prop-detail-grid">
+
+            <!-- LEFT: Property Info -->
+            <div class="prop-detail-main">
+
+                <!-- Quick Stats -->
+                <div class="prop-quick-stats">
+                    <span>🛏 {{ property.bedrooms }} Bedroom{{ 's' if property.bedrooms != 1 }}</span>
+                    <span>🚿 {{ property.bathrooms }} Bathroom{{ 's' if property.bathrooms != 1 }}</span>
+                    <span>👥 Up to {{ property.max_guests }} Guests</span>
+                    {% set avg = property.get_average_rating() %}
+                    {% if avg %}
+                    <span>★ {{ avg }}</span>
+                    {% endif %}
+                </div>
+
+                <!-- Description -->
+                <div class="prop-section">
+                    <h2>About This Stay</h2>
+                    <p class="prop-desc">{{ property.description }}</p>
+                </div>
+
+                <!-- Amenities -->
+                {% if property.get_amenities_list() %}
+                <div class="prop-section">
+                    <h2>Amenities</h2>
+                    <div class="amenities-wrap">
+                        {% for a in property.get_amenities_list() %}
+                        <div class="amenity-chip">✓ {{ a }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Reviews -->
+                <div class="prop-section">
+                    <h2>Guest Reviews
+                        {% if avg %}
+                        <span class="rating-badge">★ {{ avg }}</span>
+                        {% endif %}
+                    </h2>
+
+                    {% if reviews %}
+                    {% for review in reviews %}
+                    <div class="review-card">
+                        <div class="review-top">
+                            <div class="review-av">
+                                {{ review.reviewer.initials }}
+                            </div>
+                            <div class="review-author">
+                                <strong>{{ review.reviewer.full_name }}</strong>
+                                <div class="stars">
+                                    {% for i in range(review.rating) %}★{% endfor %}
+                                </div>
+                            </div>
+                            <span class="review-date">
+                                {{ review.created_at.strftime('%b %Y') }}
+                            </span>
+                        </div>
+                        <p class="review-body">{{ review.comment }}</p>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p class="no-reviews">
+                        No reviews yet. Be the first to stay here!
+                    </p>
+                    {% endif %}
+
+                    <!-- Review Form -->
+                    {% if current_user.is_authenticated
+                       and not user_has_reviewed %}
+                    <div class="review-form-wrap">
+                        <h3>Leave Your Review</h3>
+                        <form method="POST"
+                              action="{{ url_for('properties.submit_review',
+                              property_id=property.id) }}"
+                              class="review-form">
+                            <div class="form-grp">
+                                <label>Your Rating</label>
+                                <div class="star-picker">
+                                    {% for i in [1,2,3,4,5] %}
+                                    <label class="star-label">
+                                        <input type="radio"
+                                               name="rating"
+                                               value="{{ i }}"
+                                               required>
+                                        <span class="star-glyph">★</span>
+                                    </label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="form-grp">
+                                <label>Your Review</label>
+                                <textarea name="comment"
+                                          required
+                                          rows="5"
+                                          placeholder="Tell others about your stay...">
+                                </textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                Post Review
+                            </button>
+                        </form>
+                    </div>
+
+                    {% elif current_user.is_authenticated
+                          and user_has_reviewed %}
+                    <p class="already-reviewed">
+                        ✓ You have already reviewed this property.
+                    </p>
+
+                    {% else %}
+                    <p class="login-to-review">
+                        <a href="{{ url_for('auth.login') }}">Log in</a>
+                        to leave a review.
+                    </p>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <!-- RIGHT: Booking Widget -->
+            <div class="booking-widget-col">
+                <div class="booking-widget">
+
+                    <div class="bw-price">
+                        <span class="bw-amount">
+                            ${{ "%.0f"|format(property.price_per_night) }}
+                        </span>
+                        <span class="bw-per">/ night</span>
+                    </div>
+
+                    {% if current_user.is_authenticated %}
+                    <form method="GET"
+                          action="{{ url_for('bookings.create',
+                          property_id=property.id) }}"
+                          class="bw-form"
+                          id="bookingForm">
+
+                        <div class="form-grp">
+                            <label>Check In</label>
+                            <input type="date"
+                                   name="check_in"
+                                   id="bwCheckIn"
+                                   required>
+                        </div>
+
+                        <div class="form-grp">
+                            <label>Check Out</label>
+                            <input type="date"
+                                   name="check_out"
+                                   id="bwCheckOut"
+                                   required>
+                        </div>
+
+                        <div class="form-grp">
+                            <label>Guests</label>
+                            <select name="guests">
+                                {% for i in range(1, property.max_guests + 1) %}
+                                <option value="{{ i }}">
+                                    {{ i }} Guest{{ 's' if i != 1 }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="bw-total" id="bwTotal"
+                             style="display:none">
+                            <div class="bw-row">
+                                <span>
+                                    ${{ "%.0f"|format(property.price_per_night) }}
+                                    × <span id="nightCount">0</span> nights
+                                </span>
+                                <span>$<span id="totalAmt">0</span></span>
+                            </div>
+                            <div class="bw-row bw-row-total">
+                                <strong>Total</strong>
+                                <strong>$<span id="grandTotal">0</span></strong>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                                class="btn-primary btn-full bw-submit">
+                            Book Now
+                        </button>
+
+                    </form>
+
+                    {% else %}
+                    <div class="bw-login-prompt">
+                        <p>Log in to check availability and book</p>
+                        <a href="{{ url_for('auth.login') }}"
+                           class="btn-primary btn-full">
+                           Log In to Book
+                        </a>
+                        <a href="{{ url_for('auth.register') }}"
+                           class="btn-outline btn-full"
+                           style="margin-top:8px">
+                           Create Account
+                        </a>
+                    </div>
+                    {% endif %}
+
+                    <div class="bw-perks">
+                        <p>✓ Free cancellation up to 48 hours</p>
+                        <p>✓ Instant confirmation</p>
+                        <p>✓ Secure payment</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>
+(function() {
+    var cin  = document.getElementById('bwCheckIn');
+    var cout = document.getElementById('bwCheckOut');
+    var ppt  = {{ property.price_per_night }};
+    var today = new Date().toISOString().split('T')[0];
+    if (cin) { cin.min = today; }
+
+    function recalc() {
+        if (!cin || !cout || !cin.value || !cout.value) { return; }
+        var d1 = new Date(cin.value);
+        var d2 = new Date(cout.value);
+        var nights = Math.round((d2 - d1) / 86400000);
+        if (nights > 0) {
+            var total = (nights * ppt).toFixed(0);
+            document.getElementById('nightCount').textContent = nights;
+            document.getElementById('totalAmt').textContent   = total;
+            document.getElementById('grandTotal').textContent = total;
+            document.getElementById('bwTotal').style.display  = 'block';
+            cout.min = cin.value;
+        }
+    }
+
+    if (cin)  { cin.addEventListener('change',  recalc); }
+    if (cout) { cout.addEventListener('change', recalc); }
+})();
+</script>
+{% endblock %}

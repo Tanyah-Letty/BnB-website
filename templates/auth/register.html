@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Create Account — BnB Booking{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <!-- Left Panel — Form -->
+    <div class="auth-panel auth-panel-wide">
+        <div class="auth-logo-wrap">
+            <div class="auth-logo-mark">B</div>
+            <h1>Create Your Account</h1>
+            <p>Join us and find your perfect stay
+               across Zimbabwe</p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('auth.register') }}"
+              class="auth-form">
+
+            <div class="form-row">
+                <div class="form-grp">
+                    <label for="first_name">First Name *</label>
+                    <input type="text"
+                           id="first_name"
+                           name="first_name"
+                           required
+                           placeholder="Letty">
+                </div>
+                <div class="form-grp">
+                    <label for="last_name">Last Name *</label>
+                    <input type="text"
+                           id="last_name"
+                           name="last_name"
+                           required
+                           placeholder="Chiremba">
+                </div>
+            </div>
+
+            <div class="form-grp">
+                <label for="email">Email Address *</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       required
+                       placeholder="tinatee@gmail.com">
+            </div>
+
+            <div class="form-grp">
+                <label for="phone">
+                    Phone Number
+                    <span class="opt-label">(optional)</span>
+                </label>
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       placeholder="+263 773 633 594">
+            </div>
+
+            <div class="form-row">
+                <div class="form-grp">
+                    <label for="password">
+                        Password *
+                        <span class="opt-label">(min 6 characters)</span>
+                    </label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           required
+                           placeholder="••••••••"
+                           minlength="6">
+                </div>
+                <div class="form-grp">
+                    <label for="confirm_password">
+                        Confirm Password *
+                    </label>
+                    <input type="password"
+                           id="confirm_password"
+                           name="confirm_password"
+                           required
+                           placeholder="••••••••">
+                </div>
+            </div>
+
+            <div class="auth-remember">
+                <label class="checkbox-row">
+                    <input type="checkbox" name="is_host">
+                    I want to list my property as a host
+                </label>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Log in</a>
+        </p>
+    </div>
+
+    <!-- Right Panel — Image -->
+    <div class="auth-visual"
+         style="background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200')">
+        <div class="auth-visual-overlay">
+            <blockquote>
+                "Listing our house on here was
+                the best decision we ever made."
+            </blockquote>
+            <cite>— Danai and Tendai, Hosts, Victoria Falls</cite>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

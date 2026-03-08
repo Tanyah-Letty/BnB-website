@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Log In — BnB Booking{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <!-- Left Panel — Form -->
+    <div class="auth-panel">
+        <div class="auth-logo-wrap">
+            <div class="auth-logo-mark">B</div>
+            <h1>Welcome Back</h1>
+            <p>Log in to manage your bookings
+               and discover new stays</p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('auth.login') }}"
+              class="auth-form">
+
+            <div class="form-grp">
+                <label for="email">Email Address</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       required
+                       placeholder="your@email.com"
+                       autofocus>
+            </div>
+
+            <div class="form-grp">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       required
+                       placeholder="••••••••">
+            </div>
+
+            <div class="auth-remember">
+                <label class="checkbox-row">
+                    <input type="checkbox" name="remember">
+                    Remember me for 30 days
+                </label>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">
+                Log In
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}">Sign up free</a>
+        </p>
+    </div>
+
+    <!-- Right Panel — Image -->
+    <div class="auth-visual"
+         style="background-image:url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=1200')">
+        <div class="auth-visual-overlay">
+            <blockquote>
+                "The best stay I have ever had.
+                Absolutely unforgettable experience."
+            </blockquote>
+            <cite>— Ricardo M, BnB Guest</cite>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

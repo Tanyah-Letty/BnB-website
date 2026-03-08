@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Blog Post — BnB Booking{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="wrap wrap-narrow">
+
+        <a href="{{ url_for('main.blog') }}" class="back-link">
+            ← Back to Blog
+        </a>
+
+        <p class="eyebrow" style="margin-top:24px">Travel Tips</p>
+        <h1>10 Tips for Finding the Perfect Rental Home</h1>
+
+        <div class="post-meta-bar">
+            <span>By Staicey Murandu</span> ·
+            <span>February 20, 2026</span> ·
+            <span>5 min read</span>
+        </div>
+
+        <div class="post-hero-img"
+             style="background-image:url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=1200')">
+        </div>
+
+        <div class="post-body">
+            <p>Finding the right rental property can be
+               challenging with so many options available.
+               Here are our top tips to help you make the
+               best choice when booking your next stay.</p>
+
+            <h2>1. Read Reviews Carefully</h2>
+            <p>Always read the most recent reviews first.
+               Look for patterns in what guests say both
+               positive and negative. Pay attention to
+               comments about cleanliness, accuracy of
+               the listing and the host responsiveness.</p>
+
+            <h2>2. Check All the Photos</h2>
+            <p>Look at every single photo provided. If
+               there are rooms missing from the photos
+               that might be a red flag. Good hosts
+               provide photos of every room including
+               bathrooms and outdoor spaces.</p>
+
+            <h2>3. Verify the Location</h2>
+            <p>Use the map provided to check exactly
+               where the property is located. Make sure
+               it is close to the attractions or transport
+               links that matter to you.</p>
+
+            <h2>4. Contact the Host Before Booking</h2>
+            <p>Send the host a message with any questions
+               before you book. How quickly and helpfully
+               they respond tells you a lot about what
+               your stay experience will be like.</p>
+
+            <h2>5. Check Cancellation Policies</h2>
+            <p>Always read the cancellation policy before
+               confirming. Make sure you understand what
+               happens if your plans change and whether
+               you qualify for a refund.</p>
+
+            <h2>6. Compare Multiple Properties</h2>
+            <p>Never book the first property you see.
+               Compare at least three similar options
+               in terms of price, location, reviews
+               and amenities before deciding.</p>
+
+            <h2>7. Look at the House Rules</h2>
+            <p>Every property has house rules. Make sure
+               you are comfortable with them before
+               booking. Things like no pets, no parties
+               or quiet hours can affect your stay.</p>
+
+            <h2>8. Check What is Included</h2>
+            <p>Make sure you know exactly what is
+               included in your booking. Does it include
+               breakfast, towels, parking or wifi?
+               Clarify anything that is not clear.</p>
+
+            <h2>9. Book Early for Peak Season</h2>
+            <p>The best properties get booked up quickly
+               during school holidays and peak season.
+               If you have fixed dates book as early
+               as possible to avoid disappointment.</p>
+
+            <h2>10. Trust Your Instincts</h2>
+            <p>If something feels off about a listing
+               trust your gut. If the price seems too
+               good to be true or the host is slow to
+               respond it might be worth looking
+               at other options.</p>
+        </div>
+
+        <div class="post-cta-box">
+            <p>Ready to find your perfect stay?</p>
+            <a href="{{ url_for('properties.list_properties') }}"
+               class="btn-primary">
+               Browse Properties
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

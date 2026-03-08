@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% block title %}About Us — HomeStay BnB Booking{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="wrap">
+        <p class="eyebrow">Our Story</p>
+        <h1>We Believe Every Place Has a<br><em>Story Worth Staying For</em></h1>
+        <p class="page-hero-sub">
+            We connect curious travellers with exceptional homes
+            and the passionate people who share them.
+        </p>
+    </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="section">
+    <div class="wrap">
+        <div class="about-split">
+            <div class="about-text">
+                <h2>From One Cottage to<br><em>Thousands of Stays</em></h2>
+                <p>
+                    Our platform began in 2024 when founder Staicey Murandu
+                    rented out her grandmother's cottage in Nyang to a family seeking a quiet retreat.
+                    The experience was transformative, the joy on
+                    their faces when they arrived inspired her to share more
+                    of these authentic experiences with the world.
+                </p>
+                <p>
+                    Today we connect thousands of hosts with travellers
+                    seeking real meaningful stays across Zimbabwe and the world at large.
+                    We list everything from beachfront villas and safari
+                    lodges to city lofts and treehouse retreats.
+                </p>
+                <p>
+                    We are not just a booking platform. We are a community
+                    built on trust, warmth, and the belief that every corner
+                    of this continent has a story worth staying for.
+                </p>
+            </div>
+            <div class="about-img"
+                 style="background-image:url('https://www.bing.com/images/search?view=detailV2&ccid=g%2bfrtqlB&id=8908C639FD8206DE2DDD9B633D3DC88C3BD415D7&thid=OIP.g-frtqlBKa4hVPiGXP-36QHaFj&mediaurl=https%3a%2f%2fa0.muscache.com%2fim%2fpictures%2fmiso%2fHosting-46677353%2foriginal%2f4582f351-014a-426f-bcff-67960f8f05b5.jpeg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.83e7ebb6a94129ae2154f8865cffb7e9%3frik%3d1xXUO4zIPT1jmw%26pid%3dImgRaw%26r%3d0&exph=810&expw=1080&q=guest+houses+in+zimbabwe&FORM=IRPRST&ck=3F6A07C4E42E9FBE38C11F91CE360A2B&selectedIndex=14&itb=0')">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="section section-dark">
+    <div class="wrap">
+        <div class="about-stats">
+            <div class="astat">
+                <div class="astat-num">{{ stats.properties }}+</div>
+                <div class="astat-label">Verified Properties</div>
+            </div>
+            <div class="astat">
+                <div class="astat-num">9</div>
+                <div class="astat-label">Provinces</div>
+            </div>
+            <div class="astat">
+                <div class="astat-num">12,000+</div>
+                <div class="astat-label">Happy Guests</div>
+            </div>
+            <div class="astat">
+                <div class="astat-num">{{ stats.rating }} ★</div>
+                <div class="astat-label">Average Rating</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-hdr">
+            <p class="eyebrow">Our Values</p>
+            <h2>What We <em>Stand For</em></h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="val-num">01</div>
+                <h3>Authenticity</h3>
+                <p>Every property tells a genuine story.
+                   We do not do generic spaces.
+                   Character is non negotiable.</p>
+            </div>
+            <div class="value-card">
+                <div class="val-num">02</div>
+                <h3>Community</h3>
+                <p>Our hosts are community members who share
+                   their love of place. When you stay you
+                   support local families and economies.</p>
+            </div>
+            <div class="value-card">
+                <div class="val-num">03</div>
+                <h3>Transparency</h3>
+                <p>No hidden fees. No surprise charges.
+                   The price you see includes everything.
+                   What you book is what you get.</p>
+            </div>
+            <div class="value-card">
+                <div class="val-num">04</div>
+                <h3>Sustainability</h3>
+                <p>We prioritise eco friendly properties
+                   and hosts who care for their natural
+                   environments for future generations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="section section-tinted">
+    <div class="wrap">
+        <div class="section-hdr">
+            <p class="eyebrow">The Team</p>
+            <h2>The People Behind <em>Your Stay</em></h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-av"
+                     style="background:linear-gradient(135deg,#c9a96e,#7a5c1e)">
+                     SM
+                </div>
+                <h3>Staicey Murandu</h3>
+                <p class="team-role">Founder and CEO</p>
+                <p>Hospitality visionary with 12 years in
+                   sustainable tourism across Zimbabwe.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-av"
+                     style="background:linear-gradient(135deg,#6e9fc9,#1e4a7a)">
+                     TM
+                </div>
+                <h3>Tariro Mbiri</h3>
+                <p class="team-role">Head of Host Relations</p>
+                <p>Former safari guide who knows every corner
+                   of Zimbabwe and what makes a place special.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-av"
+                     style="background:linear-gradient(135deg,#c96e9f,#7a1e4a)">
+                     TM
+                </div>
+                <h3>Tanyah Murinda</h3>
+                <p class="team-role">Guest Experience Director</p>
+                <p>Ensures every guest feels welcomed and
+                   inspired from first click to final checkout.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-av"
+                     style="background:linear-gradient(135deg,#6ec99f,#1e7a4a)">
+                     MF
+                </div>
+                <h3>Mahlon Faranhando</h3>
+                <p class="team-role">Head of Technology</p>
+                <p>Builds the tools that make finding and
+                   booking your perfect stay feel effortless.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

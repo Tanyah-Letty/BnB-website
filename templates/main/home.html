@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block title %}Home — BnB Booking{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="eyebrow">✦ Verified Stays Across Zimbabwe</p>
+        <h1 class="hero-title">
+            Find Your Perfect<br>
+            <em>Home Away From Home</em>
+        </h1>
+        <p class="hero-sub">
+            Handpicked cabins, villas, lodges and apartments —
+            each one unique, every one unforgettable.
+        </p>
+
+        <!-- Search Form -->
+        <form class="hero-search" action="{{ url_for('properties.list_properties') }}" method="GET">
+            <div class="hs-field">
+                <label>Where to?</label>
+                <input type="text" name="location" placeholder="Masvingo, Bulawayo, Chinhoi...">
+            </div>
+            <div class="hs-divider"></div>
+            <div class="hs-field">
+                <label>Guests</label>
+                <input type="number" name="guests" placeholder="2" min="1" max="20">
+            </div>
+            <div class="hs-divider"></div>
+            <div class="hs-field">
+                <label>Max Price ($)</label>
+                <input type="number" name="max_price" placeholder="5000">
+            </div>
+            <button type="submit" class="hs-btn">Search</button>
+        </form>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+    <div class="stat-item"><span>500+</span> Properties</div>
+    <div class="stat-sep">·</div>
+    <div class="stat-item"><span>9</span> Provinces</div>
+    <div class="stat-sep">·</div>
+    <div class="stat-item"><span>12,000+</span> Happy Guests</div>
+    <div class="stat-sep">·</div>
+    <div class="stat-item"><span>4.9 ★</span> Rating</div>
+</div>
+
+<!-- FEATURED PROPERTIES -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-hdr">
+            <p class="eyebrow">Featured Stays</p>
+            <h2>Where Will You <em>Go Next?</em></h2>
+            <p class="section-sub">Each property personally verified for quality and comfort</p>
+        </div>
+
+        <div class="prop-grid">
+            {% for prop in properties %}
+            <article class="prop-card">
+                <a href="{{ url_for('properties.detail', property_id=prop.id) }}">
+                    <div class="card-img" style="background-image:url('{{ prop.image_url }}')">
+                        <div class="card-price">${{ "%.0f"|format(prop.price_per_night) }}/night</div>
+                    </div>
+                </a>
+                <div class="card-body">
+                    <p class="card-loc">📍 {{ prop.get_location_city() }}</p>
+                    <h3 class="card-title">
+                        <a href="{{ url_for('properties.detail', property_id=prop.id) }}">
+                            {{ prop.title }}
+                        </a>
+                    </h3>
+                    <div class="card-stats">
+                        <span>🛏 {{ prop.bedrooms }} bed</span>
+                        <span>🚿 {{ prop.bathrooms }} bath</span>
+                        <span>👥 {{ prop.max_guests }} guests</span>
+                    </div>
+                    {% set avg = prop.get_average_rating() %}
+                    {% if avg %}
+                    <div class="card-rating">★ {{ avg }}</div>
+                    {% endif %}
+                    <div class="card-amenities">
+                        {% for a in prop.get_amenities_list()[:3] %}
+                        <span class="chip">{{ a }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ url_for('properties.detail', property_id=prop.id) }}" class="btn-card">
+                        View Property →
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="section-cta">
+            <a href="{{ url_for('properties.list_properties') }}" class="btn-primary">
+                Browse All Properties
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-tinted">
+    <div class="wrap">
+        <div class="section-hdr">
+            <p class="eyebrow">Why Choose Us</p>
+            <h2>Travel the Way It <em>Should Feel</em></h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feat-icon">✦</div>
+                <h3>Verified Properties</h3>
+                <p>Every listing is personally checked by our team before going live.</p>
+            </div>
+            <div class="feature">
+                <div class="feat-icon">◈</div>
+                <h3>Instant Booking</h3>
+                <p>Book with confidence and receive instant confirmation every time.</p>
+            </div>
+            <div class="feature">
+                <div class="feat-icon">↺</div>
+                <h3>Free Cancellation</h3>
+                <p>Cancel up to 48 hours before check in for a full refund.</p>
+            </div>
+            <div class="feature">
+                <div class="feat-icon">◎</div>
+                <h3>Local Knowledge</h3>
+                <p>Our hosts share insider tips on the best local spots and experiences.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+{% if not current_user.is_authenticated %}
+<section class="cta-section">
+    <div class="wrap cta-inner">
+        <h2>Ready to Find Your Next Stay?</h2>
+        <p>Join thousands of travellers who have found their perfect BnB</p>
+        <div class="cta-btns">
+            <a href="{{ url_for('auth.register') }}" class="btn-primary">Create Free Account</a>
+            <a href="{{ url_for('properties.list_properties') }}" class="btn-ghost-white">Browse Properties</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

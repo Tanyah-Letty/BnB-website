@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Booking Confirmed — BnB Booking{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="wrap wrap-narrow">
+
+        <div class="confirm-box">
+
+            <!-- Success Icon -->
+            <div class="confirm-icon">✓</div>
+            <h1>Booking Confirmed!</h1>
+            <p class="confirm-sub">
+                Your stay is booked. Full details
+                are saved to your account below.
+            </p>
+
+            <!-- Booking Card -->
+            <div class="confirm-card">
+                <h2>{{ booking.property.title }}</h2>
+                <p class="confirm-loc">
+                    📍 {{ booking.property.location }}
+                </p>
+
+                <!-- Dates -->
+                <div class="confirm-dates">
+                    <div class="cd">
+                        <label>Check In</label>
+                        <strong>
+                            {{ booking.check_in.strftime('%A, %d %B %Y') }}
+                        </strong>
+                        <span>From 2:00 PM</span>
+                    </div>
+                    <div class="cd-arrow">→</div>
+                    <div class="cd">
+                        <label>Check Out</label>
+                        <strong>
+                            {{ booking.check_out.strftime('%A, %d %B %Y') }}
+                        </strong>
+                        <span>By 11:00 AM</span>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="confirm-summary">
+                    <div class="cs-row">
+                        <span>Guests</span>
+                        <span>{{ booking.guests }}</span>
+                    </div>
+                    <div class="cs-row">
+                        <span>Duration</span>
+                        <span>
+                            {{ booking.nights }}
+                            night{{ 's' if booking.nights != 1 }}
+                        </span>
+                    </div>
+                    <div class="cs-row">
+                        <span>Rate</span>
+                        <span>
+                            R{{ "%.0f"|format(booking.property.price_per_night) }}
+                            /night
+                        </span>
+                    </div>
+                    <div class="cs-row cs-total">
+                        <strong>Total Paid</strong>
+                        <strong>
+                            R{{ "%.0f"|format(booking.total_price) }}
+                        </strong>
+                    </div>
+                </div>
+
+                <!-- Special Requests -->
+                {% if booking.special_requests %}
+                <div class="confirm-requests">
+                    <label>Special Requests</label>
+                    <p>{{ booking.special_requests }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Reference -->
+                <div class="confirm-ref">
+                    Booking Reference:
+                    <strong>{{ booking.reference }}</strong>
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="confirm-actions">
+                <a href="{{ url_for('bookings.my_bookings') }}"
+                   class="btn-primary">
+                   View All Bookings
+                </a>
+                <a href="{{ url_for('properties.list_properties') }}"
+                   class="btn-outline">
+                   Browse More Stays
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

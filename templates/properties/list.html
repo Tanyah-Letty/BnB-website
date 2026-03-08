@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block title %}Browse Properties — BnB Booking{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="wrap">
+
+        <!-- Page Header -->
+        <div class="list-top">
+            <p class="eyebrow">All Stays</p>
+            <h1>Find Your <em>Perfect Place</em></h1>
+            <p class="results-count">
+                {{ properties|length }} propert{{ 'y' if properties|length == 1 else 'ies' }} available
+                {% if filters.location %}
+                in "{{ filters.location }}"
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <form method="GET"
+              action="{{ url_for('properties.list_properties') }}"
+              class="filter-bar">
+
+            <div class="fb-group">
+                <label>Destination</label>
+                <input type="text"
+                       name="location"
+                       value="{{ filters.location or '' }}"
+                       placeholder="Victoria Falls, Nyanga...">
+            </div>
+
+            <div class="fb-group">
+                <label>Guests</label>
+                <input type="number"
+                       name="guests"
+                       value="{{ filters.guests or '' }}"
+                       placeholder="2"
+                       min="1">
+            </div>
+
+            <div class="fb-group">
+                <label>Min Price ($)</label>
+                <input type="number"
+                       name="min_price"
+                       value="{{ filters.min_price or '' }}"
+                       placeholder="0">
+            </div>
+
+            <div class="fb-group">
+                <label>Max Price ($)</label>
+                <input type="number"
+                       name="max_price"
+                       value="{{ filters.max_price or '' }}"
+                       placeholder="10000">
+            </div>
+
+            <div class="fb-group">
+                <label>Bedrooms</label>
+                <select name="bedrooms">
+                    <option value="">Any</option>
+                    <option value="1"
+                        {% if filters.bedrooms == 1 %}selected{% endif %}>
+                        1+
+                    </option>
+                    <option value="2"
+                        {% if filters.bedrooms == 2 %}selected{% endif %}>
+                        2+
+                    </option>
+                    <option value="3"
+                        {% if filters.bedrooms == 3 %}selected{% endif %}>
+                        3+
+                    </option>
+                    <option value="4"
+                        {% if filters.bedrooms == 4 %}selected{% endif %}>
+                        4+
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="fb-btn">
+                Search
+            </button>
+
+            {% if filters.location or filters.guests or
+                  filters.min_price or filters.max_price
+                  or filters.bedrooms %}
+            <a href="{{ url_for('properties.list_properties') }}"
+               class="fb-clear">
+               Clear
+            </a>
+            {% endif %}
+
+        </form>
+
+        <!-- Results -->
+        {% if properties %}
+        <div class="prop-grid">
+            {% for prop in properties %}
+            <article class="prop-card">
+
+                <a href="{{ url_for('properties.detail', property_id=prop.id) }}">
+                    <div class="card-img"
+                         style="background-image:url('{{ prop.image_url }}')">
+                        <div class="card-price">
+                            ${{ "%.0f"|format(prop.price_per_night) }}/night
+                        </div>
+                    </div>
+                </a>
+
+                <div class="card-body">
+                    <p class="card-loc">📍 {{ prop.get_location_city() }}</p>
+                    <h3 class="card-title">
+                        <a href="{{ url_for('properties.detail', property_id=prop.id) }}">
+                            {{ prop.title }}
+                        </a>
+                    </h3>
+                    <div class="card-stats">
+                        <span>🛏 {{ prop.bedrooms }} bed</span>
+                        <span>🚿 {{ prop.bathrooms }} bath</span>
+                        <span>👥 {{ prop.max_guests }} guests</span>
+                    </div>
+                    {% set avg = prop.get_average_rating() %}
+                    {% if avg %}
+                    <div class="card-rating">★ {{ avg }}</div>
+                    {% endif %}
+                    <div class="card-amenities">
+                        {% for a in prop.get_amenities_list()[:3] %}
+                        <span class="chip">{{ a }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ url_for('properties.detail', property_id=prop.id) }}"
+                       class="btn-card">
+                       View Property →
+                    </a>
+                </div>
+
+            </article>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-ico">🔍</div>
+            <h2>No properties found</h2>
+            <p>Try adjusting your filters or
+               browse all our available stays.</p>
+            <a href="{{ url_for('properties.list_properties') }}"
+               class="btn-primary">
+               Show All Properties
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

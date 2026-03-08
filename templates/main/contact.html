@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us — BnB Booking{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="wrap">
+        <p class="eyebrow">Get In Touch</p>
+        <h1>We Would Love to <em>Hear From You</em></h1>
+        <p class="page-hero-sub">
+            Questions, feedback or simply want to say hello?
+            Our team responds within 24 hours on business days.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT CONTENT -->
+<section class="section">
+    <div class="wrap">
+        <div class="contact-grid">
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h2>Contact Details</h2>
+
+                <div class="cinfo-item">
+                    <div class="cinfo-icon">✉</div>
+                    <div>
+                        <strong>Email</strong>
+                        <p>HomeStay.co.zw</p>
+                        <p>support@HomeStay.co.zw</p>
+                    </div>
+                </div>
+
+                <div class="cinfo-item">
+                    <div class="cinfo-icon">☎</div>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+263 715 785 475</p>
+                        <small>Monday to Friday 8am to 6pm</small>
+                    </div>
+                </div>
+
+                <div class="cinfo-item">
+                    <div class="cinfo-icon">⌂</div>
+                    <div>
+                        <strong>Office</strong>
+                        <p>825 Mvuuclose<br>
+                           Mabvazuwa<br>
+                           Rusape,  Zimbabwe
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cinfo-item">
+                    <div class="cinfo-icon">⏱</div>
+                    <div>
+                        <strong>Response Time</strong>
+                        <p>We respond within 24 hours
+                           on business days. For urgent
+                           booking issues please call us.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-wrap">
+                <h2>Send a Message</h2>
+                <form method="POST"
+                      action="{{ url_for('main.contact') }}"
+                      class="c-form">
+
+                    <div class="form-row">
+                        <div class="form-grp">
+                            <label for="name">Full Name *</label>
+                            <input type="text"
+                                   id="name"
+                                   name="name"
+                                   required
+                                   placeholder="Letty Murinda">
+                        </div>
+                        <div class="form-grp">
+                            <label for="email">Email Address *</label>
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   required
+                                   placeholder="tanyahletty01@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="form-grp">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option>Booking enquiry</option>
+                            <option>Property listing</option>
+                            <option>Technical issue</option>
+                            <option>Feedback</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grp">
+                        <label for="message">Message *</label>
+                        <textarea id="message"
+                                  name="message"
+                                  rows="6"
+                                  required
+                                  placeholder="Tell us how we can help..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
